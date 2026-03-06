@@ -20,7 +20,7 @@ One-command deploy a hardened, Telegram-only OpenClaw agent on a fresh VPS. Supp
 
 ```bash
 # 1. Clone the repository
-git clone https://github.com/YOUR_USERNAME/openclaw-telegram-deploy.git
+git clone https://github.com/sarahaleo/openclaw-telegram-deploy.git
 cd openclaw-telegram-deploy
 
 # 2. Run the deployment script (requires root)

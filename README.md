@@ -20,7 +20,7 @@
 
 ```bash
 # 1. 克隆仓库
-git clone https://github.com/YOUR_USERNAME/openclaw-telegram-deploy.git
+git clone https://github.com/sarahaleo/openclaw-telegram-deploy.git
 cd openclaw-telegram-deploy
 
 # 2. 运行部署脚本 (需要 root 权限)
