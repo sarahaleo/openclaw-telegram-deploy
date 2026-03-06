@@ -1,0 +1,75 @@
+{
+  "gateway": {
+    "bind": "loopback",
+    "port": 18789,
+    "mode": "local",
+    "auth": {
+      "mode": "token",
+      "token": "${OPENCLAW_GATEWAY_TOKEN}"
+    }
+  },
+  "discovery": {
+    "mdns": { "mode": "off" }
+  },
+  "channels": {
+    "telegram": {
+      "enabled": true,
+      "tokenFile": "/home/openclaw-agent/.openclaw/telegram.token",
+      "dmPolicy": "allowlist",
+      "allowFrom": ["tg:YOUR_TELEGRAM_USER_ID"],
+      "configWrites": false,
+      "groups": {
+        "*": { "requireMention": true }
+      }
+    }
+  },
+  "commands": {
+    "native": "auto",
+    "text": true,
+    "bash": false,
+    "config": false,
+    "debug": false,
+    "restart": false
+  },
+  "plugins": {
+    "enabled": true,
+    "allow": [],
+    "deny": [],
+    "load": { "paths": [] },
+    "slots": { "memory": "none" }
+  },
+  "agents": {
+    "defaults": {
+      "workspace": "/home/openclaw-agent/.openclaw/workspace"
+    },
+    "list": [
+      {
+        "id": "main",
+        "model": "minimax/MiniMax-M2.5",
+        "workspace": "/home/openclaw-agent/.openclaw/workspace",
+        "tools": {
+          "allow": ["telegram", "read", "write", "edit", "apply_patch", "web_search", "web_fetch"],
+          "deny": ["exec", "process", "browser", "canvas", "nodes", "cron", "gateway", "image"]
+        }
+      }
+    ]
+  },
+  "models": {
+    "providers": {
+      "minimax": {
+        "baseUrl": "https://api.minimaxi.com/anthropic",
+        "apiKey": "${MINIMAX_API_KEY}",
+        "api": "anthropic-messages",
+        "models": [
+          {
+            "id": "MiniMax-M2.5",
+            "name": "MiniMax M2.5",
+            "reasoning": true,
+            "contextWindow": 204800,
+            "maxTokens": 8192
+          }
+        ]
+      }
+    }
+  }
+}
